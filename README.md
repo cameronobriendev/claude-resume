@@ -1,8 +1,10 @@
 # claude-resume
 
-**Smart session manager for Claude Code** - Quickly resume named sessions with fuzzy matching.
+**Smart session manager for Claude Code (macOS)** - Quickly resume named sessions with fuzzy matching.
 
 Claude Code's native resume picker shows auto-generated summaries that are hard to navigate when you have many sessions. `claude-resume` lets you give sessions memorable names and resume them instantly.
+
+> **Note:** This tool is designed for macOS and uses AppleScript to open sessions in your preferred terminal app.
 
 ## Features
 
@@ -114,11 +116,44 @@ Type `1` or `2` to resume that session.
 2. **`claude-resume`** reads that file and shows named sessions
 3. When you select/match a session, it runs `claude --resume <uuid>` to resume
 
+## Configuring Your Terminal App
+
+By default, `claude-resume` opens sessions in **iTerm2**. You can customize this to use your preferred terminal.
+
+### Option 1: Edit the script directly
+
+Open the `claude-resume` script and change line 13:
+
+```bash
+# Options: "iTerm", "Terminal", or leave empty for default behavior
+TERMINAL_APP="${CLAUDE_RESUME_TERMINAL:-iTerm}"
+```
+
+Change `iTerm` to:
+- `"Terminal"` - for macOS Terminal.app
+- `""` - for default behavior (no specific terminal)
+
+### Option 2: Set environment variable
+
+Add this to your `~/.zshrc` or `~/.bashrc`:
+
+```bash
+# Use Terminal.app instead of iTerm
+export CLAUDE_RESUME_TERMINAL="Terminal"
+
+# Or use default behavior
+export CLAUDE_RESUME_TERMINAL=""
+```
+
+Then reload your shell: `source ~/.zshrc`
+
 ## Requirements
 
+- **macOS** (uses AppleScript for terminal integration)
 - **Claude Code** CLI installed (`/opt/homebrew/bin/claude`)
 - **Python 3** (pre-installed on macOS)
 - **Bash** (pre-installed on macOS)
+- **iTerm2** or **Terminal.app** (depending on your preference)
 
 ## Files
 

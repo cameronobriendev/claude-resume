@@ -8,12 +8,45 @@ set -euo pipefail
 SESSION_NAMES_FILE="$HOME/.claude/session-names.json"
 CLAUDE_BIN="/opt/homebrew/bin/claude"
 
+# Terminal preference - customize this to your preferred terminal app
+# Options: "iTerm", "Terminal", or leave empty for default behavior
+TERMINAL_APP="${CLAUDE_RESUME_TERMINAL:-iTerm}"
+
 # Colors for pretty output
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 NC='\033[0m' # No Color
+
+# Function to open Claude Code in the specified terminal
+open_in_terminal() {
+  local uuid="$1"
+
+  if [[ -z "$TERMINAL_APP" ]]; then
+    # Default behavior - run directly
+    exec "$CLAUDE_BIN" --resume "$uuid"
+  elif [[ "$TERMINAL_APP" == "iTerm" ]]; then
+    # Open in iTerm2
+    osascript <<EOF
+tell application "iTerm"
+  activate
+  create window with default profile command "$CLAUDE_BIN --resume $uuid"
+end tell
+EOF
+  elif [[ "$TERMINAL_APP" == "Terminal" ]]; then
+    # Open in Terminal.app
+    osascript <<EOF
+tell application "Terminal"
+  activate
+  do script "$CLAUDE_BIN --resume $uuid"
+end tell
+EOF
+  else
+    # Fallback to default
+    exec "$CLAUDE_BIN" --resume "$uuid"
+  fi
+}
 
 # Check if session-names.json exists
 if [[ ! -f "$SESSION_NAMES_FILE" ]]; then
@@ -83,7 +116,7 @@ if [[ $# -eq 0 ]]; then
   IFS='|' read -r selected_uuid selected_name _ _ <<< "${session_array[$selected_index]}"
 
   echo -e "\n${GREEN}Resuming:${NC} $selected_name"
-  exec "$CLAUDE_BIN" --resume "$selected_uuid"
+  open_in_terminal "$selected_uuid"
 fi
 
 # MODE 2: Arguments provided - fuzzy match
@@ -125,4 +158,4 @@ fi
 
 echo -e "${GREEN}Found:${NC} $matched_name"
 echo -e "${GREEN}Resuming...${NC}\n"
-exec "$CLAUDE_BIN" --resume "$matched_uuid"
+open_in_terminal "$matched_uuid"
