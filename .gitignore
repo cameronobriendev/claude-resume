@@ -1,0 +1,15 @@
+# Allow README.md (public documentation)
+!README.md
+
+# Block all other .md files (private notes, dev logs)
+*.md
+
+# macOS
+.DS_Store
+
+# Editor
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
