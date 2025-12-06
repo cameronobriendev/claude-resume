@@ -117,6 +117,7 @@ if [[ $# -eq 0 ]]; then
 
   echo -e "\n${GREEN}Resuming:${NC} $selected_name"
   open_in_terminal "$selected_uuid"
+  exit 0
 fi
 
 # MODE 2: Arguments provided - fuzzy match
@@ -159,3 +160,4 @@ fi
 echo -e "${GREEN}Found:${NC} $matched_name"
 echo -e "${GREEN}Resuming...${NC}\n"
 open_in_terminal "$matched_uuid"
+exit 0
