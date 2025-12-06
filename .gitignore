@@ -1,8 +1,6 @@
-# Allow README.md (public documentation)
-!README.md
-
-# Block all other .md files (private notes, dev logs)
+# Block all .md files except README.md
 *.md
+!README.md
 
 # macOS
 .DS_Store
